@@ -26,7 +26,7 @@ export default function VerificationPage() {
   };
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'linear-gradient(135deg, #134d2a 0%, #1a6b3a 60%, #2d8a52 100%)' }}>
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'linear-gradient(135deg, #08172b 0%, #0b1f3a 60%, #17365d 100%)' }}>
       <div style={{ padding: '20px' }}>
         <span style={{ fontFamily: 'Syne', fontWeight: 800, fontSize: '1.3rem', color: 'white' }}>
           <span style={{ color: '#c9962a' }}>NUNSA</span>UNIMED

@@ -26,7 +26,7 @@ export default function PublicResults() {
     // 'width: 100%' and 'max-width' ensure it fills PC screens while remaining readable
     <div style={{ width: '100%', maxWidth: '1000px', margin: '0 auto', padding: '40px 20px', fontFamily: "'DM Sans', sans-serif" }}>
       <header style={{ textAlign: 'center', marginBottom: 40 }}>
-        <h1 style={{ fontFamily: "'Syne', sans-serif", color: '#1a6b3a' }}>Nigerian Universities Nursing Students' Association (UNIMED Chapter) Election Results</h1>
+        <h1 style={{ fontFamily: "'Syne', sans-serif", color: '#0b1f3a' }}>Nigerian Universities Nursing Students' Association (UNIMED Chapter) Election Results</h1>
         <p>Published: {new Date().toLocaleString()}</p>
       </header>
 
@@ -51,7 +51,7 @@ export default function PublicResults() {
                 </div>
                 {/* Progress bar for visual fill */}
                 <div style={{ height: '10px', background: '#f0f2f5', borderRadius: '5px', overflow: 'hidden' }}>
-                  <div style={{ height: '100%', width: `${pct}%`, background: i === 0 ? '#1a6b3a' : '#9ca3af' }} />
+                  <div style={{ height: '100%', width: `${pct}%`, background: i === 0 ? '#17365d' : '#9ca3af' }} />
                 </div>
               </div>
             );

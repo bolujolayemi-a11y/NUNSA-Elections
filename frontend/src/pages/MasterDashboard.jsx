@@ -6,7 +6,7 @@ import useAuthStore from '../store/authStore';
 function StatCard({ label, value, accent }) {
   return (
     <div style={{
-      background: '#13161d', border: '1px solid rgba(255,255,255,0.08)',
+      background: '#102442', border: '1px solid rgba(255,255,255,0.08)',
       borderRadius: 'var(--radius)', padding: '20px 22px', flex: 1, minWidth: 150,
     }}>
       <div style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.45)', marginBottom: 6, fontWeight: 500 }}>{label}</div>
@@ -57,12 +57,12 @@ export default function MasterDashboard() {
   };
 
   if (loading || !stats) return (
-    <div style={{ minHeight: '100vh', background: '#0a0c10', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white' }}>
+    <div style={{ minHeight: '100vh', background: '#08172b', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white' }}>
       Loading control panel...
     </div>
   );
   return (
-    <div style={{ minHeight: '100vh', background: '#0a0c10' }}>
+    <div style={{ minHeight: '100vh', background: '#08172b' }}>
       <div style={{ padding: '18px 28px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
         <span style={{ fontFamily: 'Syne', fontWeight: 800, fontSize: '1.15rem', color: 'white' }}>
           👑 Master Control
@@ -125,7 +125,7 @@ export default function MasterDashboard() {
         </h2>
         <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginBottom: 14 }}>
           <StatCard label="Total Voters Registered" value={stats.total_voters} />
-          <StatCard label="Votes Cast" value={stats.votes_cast} accent="#2d8a52" />
+          <StatCard label="Votes Cast" value={stats.votes_cast} accent="#8fb5eb" />
           <StatCard label="Turnout" value={`${stats.turnout_pct}%`} accent="#c9962a" />
         </div>
         <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>

@@ -34,17 +34,6 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      // 1. Check accreditation using the correct endpoint and encoded URL
-      const encodedMatric = encodeURIComponent(matric);
-      const { data } = await api.get(`/auth/voter/lookup?matric=${encodedMatric}`);
-      
-      if (!data.verified) {
-        setError('You have not been verified yet. Please contact the electoral committee.');
-        setLoading(false);
-        return;
-      }
-
-      // 2. Proceed to login
       const loginResponse = await api.post('/auth/voter/login', {
         matric_number: matric.toUpperCase().trim(),
       });
@@ -59,8 +48,10 @@ export default function LoginPage() {
     } catch (err) {
       if (err.response?.data?.site_disabled) {
         setSiteEnabled(false);
-      } else if (err.response?.status === 403 || err.response?.status === 404) {
+      } else if (err.response?.data?.not_registered) {
         setError('Matric number not found or not accredited. Kindly contact the electoral committee.');
+      } else if (err.response?.status === 403) {
+        setError(err.response.data.error || 'You have not been verified yet. Please contact the electoral committee.');
       } else {
         setError(err.response?.data?.error || 'Login failed. Please try again.');
       }
@@ -73,45 +64,45 @@ export default function LoginPage() {
   if (!siteEnabled) return <SiteLockedScreen />;
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'linear-gradient(135deg, #134d2a 0%, #1a6b3a 60%, #2d8a52 100%)' }}>
-      <div style={{ padding: '20px' }}>
-        <span style={{ fontFamily: 'Syne', fontWeight: 800, fontSize: '1.3rem', color: 'white' }}>
-          <span style={{ color: '#c9962a' }}>NUNSA</span>UNIMED
-        </span>
-      </div>
+    <div className="voter-login">
+      <header className="voter-login-header">
+        <span><span>NUNSA</span>UNIMED</span>
+      </header>
+      <main className="voter-login-seal">
+        <div className="voter-login-content">
+          <div className="voter-login-panel">
+            <div className="voter-login-heading">
+              <div className="voter-login-icon">🗳️</div>
+              <h1>NUNSA UNIMED Chapter Election</h1>
+              <p>Enter your matric number to access the voting portal</p>
+            </div>
 
-      <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' }}>
-        <div style={{ width: '100%', maxWidth: 420 }}>
-          <div style={{ textAlign: 'center', marginBottom: 24 }}>
-            <div style={{ width: 64, height: 64, borderRadius: '50%', background: 'rgba(255,255,255,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px', fontSize: '1.8rem', backdropFilter: 'blur(8px)' }}>🗳️</div>
-            <h1 style={{ fontFamily: 'Syne', fontWeight: 800, fontSize: '1.6rem', color: 'white', marginBottom: 6 }}>NUNSA UNIMED Chapter Election</h1>
-            <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '0.9rem', padding: '0 20px' }}>Enter your matric number to access the voting portal</p>
-          </div>
+            <div className="card voter-login-card">
+              <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+                <div className="form-group">
+                  <label htmlFor="matric">Matric Number</label>
+                  <IMaskInput
+                    id="matric"
+                    mask="aaa/00/0000"
+                    definitions={{ a: /[A-Za-z]/, 0: /\d/ }}
+                    value={matric}
+                    onAccept={(value) => setMatric(value.toUpperCase())}
+                    placeholder="NUS/21/0321"
+                    autoComplete="off"
+                    style={{ width: '100%', fontSize: '16px', padding: '14px 16px', letterSpacing: '0.5px' }}
+                  />
+                </div>
 
-          <div className="card" style={{ padding: '24px' }}>
-            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-              <div className="form-group">
-                <label htmlFor="matric">Matric Number</label>
-                <IMaskInput
-                  mask="aaa/00/0000"
-                  definitions={{ a: /[A-Za-z]/, 0: /\d/ }}
-                  value={matric}
-                  onAccept={(value) => setMatric(value.toUpperCase())}
-                  placeholder="NUS/21/0321"
-                  autoComplete="off"
-                  style={{ width: '100%', fontSize: '16px', padding: '14px 16px', letterSpacing: '0.5px' }}
-                />
-              </div>
+                {error && <div className="error-msg" style={{ fontSize: '0.85rem', lineHeight: 1.4 }}>{error}</div>}
 
-              {error && <div className="error-msg" style={{ fontSize: '0.85rem', lineHeight: 1.4 }}>{error}</div>}
-
-              <button className="btn-primary" type="submit" disabled={loading} style={{ width: '100%', padding: '14px', fontSize: '1rem', marginTop: 4 }}>
-                {loading ? 'Verifying...' : 'Access Ballot →'}
-              </button>
-            </form>
+                <button className="btn-primary" type="submit" disabled={loading} style={{ width: '100%', padding: '14px', fontSize: '1rem', marginTop: 4 }}>
+                  {loading ? 'Verifying...' : 'Access Ballot →'}
+                </button>
+              </form>
+            </div>
           </div>
         </div>
-      </div>
+      </main>
     </div>
   );
 }

@@ -52,7 +52,7 @@ export default function AdminResults() {
           return (
             <div key={pos.position_id} className="card card-results" style={{ marginBottom: 20, overflow: 'hidden' }}>
               {/* Header */}
-              <div style={{ padding: '14px 20px', background: 'var(--green-dark)', display: 'flex', 
+              <div style={{ padding: '14px 20px', background: 'var(--navy-dark)', display: 'flex',
               flexWrap: 'wrap', // Added flex-wrap
               justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
               <h2 style={{ fontFamily: 'Syne', fontWeight: 700, fontSize: '1.05rem', color: 'white' }}>{pos.position}</h2>
@@ -89,7 +89,7 @@ export default function AdminResults() {
                     <div key={c.candidate_id} style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
                       {/* Photo */}
                       <div className="candidate-avatar" style={{ 
-                        width: 44, height: 44, borderRadius: '50%', overflow: 'hidden', 
+                        width: 60, height: 60, borderRadius: '50%', overflow: 'hidden',
                         background: 'var(--gray-100)', flexShrink: 0, 
                         border: isLeader ? '2.5px solid var(--gold)' : '2px solid var(--gray-200)' 
                       }}>
@@ -105,7 +105,7 @@ export default function AdminResults() {
                             {isLeader && <span style={{ color: '#c9962a', fontSize: '0.75rem' }}>👑</span>}
                             {c.candidate}
                           </span>
-                          <span style={{ fontSize: '0.85rem', fontWeight: 700, color: isLeader ? 'var(--green)' : 'var(--gray-600)' }}>
+                          <span style={{ fontSize: '0.85rem', fontWeight: 700, color: isLeader ? 'var(--navy)' : 'var(--gray-600)' }}>
                             {c.votes} votes ({pct}%)
                           </span>
                         </div>
@@ -113,7 +113,7 @@ export default function AdminResults() {
                           <div style={{
                             height: '100%',
                             width: `${pct}%`, // pct now correctly uses totalBallots
-                            background: isLeader ? 'var(--green)' : 'var(--gray-400)',
+                            background: isLeader ? 'var(--navy)' : 'var(--gray-400)',
                             borderRadius: 999,
                             transition: 'width 0.5s ease',
                           }} />

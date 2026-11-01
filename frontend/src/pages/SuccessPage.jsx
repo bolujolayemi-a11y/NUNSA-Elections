@@ -19,7 +19,7 @@ export default function SuccessPage() {
           textAlign: 'center', maxWidth: 480, width: '100%' 
         }}>
           <div style={{ fontSize: '3.5rem', marginBottom: 16 }}>✅</div>
-          <h1 style={{ fontFamily: 'Syne', fontWeight: 800, fontSize: '1.6rem', color: 'var(--green-dark)', marginBottom: 10 }}>
+          <h1 style={{ fontFamily: 'Syne', fontWeight: 800, fontSize: '1.6rem', color: 'var(--navy-dark)', marginBottom: 10 }}>
             Vote Recorded!
           </h1>
           <p style={{ color: 'var(--gray-600)', fontSize: '0.95rem', lineHeight: 1.5, marginBottom: 8 }}>
@@ -28,7 +28,7 @@ export default function SuccessPage() {
           <p style={{ color: 'var(--gray-400)', fontSize: '0.85rem', marginBottom: 24 }}>
             {voter?.matric_number} · Only one vote is allowed.
           </p>
-          <div style={{ padding: '12px', background: 'var(--green-light)', borderRadius: 'var(--radius-sm)', marginBottom: 24, fontSize: '0.85rem', color: 'var(--green)' }}>
+          <div style={{ padding: '12px', background: '#e8f5ee', borderRadius: 'var(--radius-sm)', marginBottom: 24, fontSize: '0.85rem', color: '#15803d' }}>
             🔒 Ballot is confidential and counted.
           </div>
           <button

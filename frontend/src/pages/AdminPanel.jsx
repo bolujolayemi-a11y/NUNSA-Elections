@@ -170,7 +170,7 @@ export default function AdminPanel() {
             )}
             {editing && candidateModal.data.photo_url && !photo && !removePhoto && (
               <div style={{ marginTop: 8, display: 'flex', alignItems: 'center', gap: 12 }}>
-                <img src={candidateModal.data.photo_url} alt="current" style={{ width: 60, height: 60, borderRadius: '50%', objectFit: 'cover' }} />
+                <img src={candidateModal.data.photo_url} alt="current" style={{ width: 88, height: 88, borderRadius: '50%', objectFit: 'cover' }} />
                 <button type="button" className="btn-danger" style={{ fontSize: '0.78rem', padding: '5px 12px' }} onClick={() => setRemovePhoto(true)}>❌ Remove Photo</button>
               </div>
             )}
@@ -295,7 +295,7 @@ export default function AdminPanel() {
     borderRadius: 'var(--radius-sm)',
     fontWeight: 600,
     fontSize: '0.9rem',
-    background: tab === t ? 'var(--green)' : 'transparent',
+    background: tab === t ? 'var(--navy)' : 'transparent',
     color: tab === t ? 'white' : 'var(--gray-600)',
     border: tab === t ? 'none' : '1.5px solid var(--gray-200)',
   });
@@ -341,9 +341,9 @@ export default function AdminPanel() {
 
             {positions.map(pos => (
               <div key={pos.id} className="card" style={{ marginBottom: 16, overflow: 'hidden' }}>
-                <div style={{ padding: '14px 18px', background: 'var(--green-light)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--gray-200)' }}>
+                <div style={{ padding: '14px 18px', background: 'var(--navy-light)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--gray-200)' }}>
                   <div>
-                    <span style={{ fontFamily: 'Syne', fontWeight: 700, fontSize: '1rem', color: 'var(--green-dark)' }}>{pos.title}</span>
+                    <span style={{ fontFamily: 'Syne', fontWeight: 700, fontSize: '1rem', color: 'var(--navy-dark)' }}>{pos.title}</span>
                     {pos.description && <span style={{ fontSize: '0.8rem', color: 'var(--gray-600)', marginLeft: 10 }}>{pos.description}</span>}
                   </div>
                   <div style={{ display: 'flex', gap: 8 }}>
@@ -361,7 +361,7 @@ export default function AdminPanel() {
 
                         <div key={c.id} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 12px', background: 'var(--gray-100)', borderRadius: 'var(--radius-sm)', minWidth: 200 }}>
 
-                          <div style={{ width: 36, height: 36, borderRadius: '50%', overflow: 'hidden', background: 'var(--gray-200)', flexShrink: 0 }}>
+                          <div style={{ width: 56, height: 56, borderRadius: '50%', overflow: 'hidden', background: 'var(--gray-200)', flexShrink: 0 }}>
 
                             {c.photo_url ? <img src={c.photo_url} alt={c.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>👤</div>}
 
@@ -453,7 +453,7 @@ export default function AdminPanel() {
                           style={{ 
                             fontSize: '0.75rem', 
                             padding: '5px 10px', 
-                            background: v.verified ? 'var(--green)' : 'var(--gray-200)',
+                            background: v.verified ? '#15803d' : 'var(--gray-200)',
                             color: v.verified ? 'white' : 'var(--gray-600)',
                             border: 'none',
                             borderRadius: '4px',

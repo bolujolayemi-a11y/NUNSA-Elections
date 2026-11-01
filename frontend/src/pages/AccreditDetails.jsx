@@ -29,14 +29,14 @@ export default function AccreditDetails() {
   };
 
   return (
-    <div style={{ minHeight: '100vh', background: 'linear-gradient(135deg, #134d2a 0%, #1a6b3a 60%, #2d8a52 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+    <div style={{ minHeight: '100vh', background: 'linear-gradient(135deg, #08172b 0%, #0b1f3a 60%, #17365d 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       <div className="card" style={{ padding: '24px', maxWidth: '400px', width: '90%' }}>
         <h1 style={{ fontFamily: 'Syne', fontSize: '1.5rem', marginBottom: 20 }}>Confirm Accreditation</h1>
         
         {/* Added status display */}
         <div style={{ marginBottom: 15, padding: '8px', borderRadius: '4px', background: voter.verified ? '#e6fffa' : '#fff5f5', textAlign: 'center' }}>
           <strong>Status: </strong>
-          <span style={{ color: voter.verified ? 'var(--green)' : '#c53030', fontWeight: 'bold' }}>
+          <span style={{ color: voter.verified ? '#15803d' : '#c53030', fontWeight: 'bold' }}>
             {voter.verified ? 'Accredited' : 'Not Accredited'}
           </span>
         </div>

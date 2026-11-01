@@ -30,7 +30,7 @@ export default function MasterLogin() {
   };
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: '#0a0c10' }}>
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: '#08172b' }}>
       <div style={{ padding: '20px 32px' }}>
         <span style={{ fontFamily: 'Syne', fontWeight: 800, fontSize: '1.2rem', color: 'white' }}>
           <span style={{ color: '#c9962a' }}>NUNSA</span>UNIMED <span style={{ color: 'rgba(255,255,255,0.3)', fontSize: '0.8rem', fontWeight: 500, marginLeft: 6 }}>MASTER CONTROL</span>
@@ -56,7 +56,7 @@ export default function MasterLogin() {
             </p>
           </div>
 
-          <div style={{ background: '#13161d', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 'var(--radius)', padding: '28px 24px' }}>
+          <div style={{ background: '#102442', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 'var(--radius)', padding: '28px 24px' }}>
             <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
               <div className="form-group">
                 <label style={{ color: 'rgba(255,255,255,0.6)' }}>Email</label>
@@ -65,7 +65,7 @@ export default function MasterLogin() {
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="owner@example.com"
-                  style={{ background: '#0a0c10', border: '1.5px solid rgba(255,255,255,0.1)', color: 'white' }}
+                  style={{ background: '#0b1f3a', border: '1.5px solid rgba(255,255,255,0.1)', color: 'white' }}
                   autoFocus
                 />
               </div>
@@ -82,7 +82,7 @@ export default function MasterLogin() {
                     placeholder="••••••••"
                     style={{
                       width: '100%',
-                      background: '#0a0c10',
+                      background: '#0b1f3a',
                       border: '1.5px solid rgba(255,255,255,0.1)',
                       color: 'white',
                       paddingRight: '45px',
@@ -120,7 +120,7 @@ export default function MasterLogin() {
                   padding: 13,
                   borderRadius: 'var(--radius-sm)',
                   background: '#c9962a',
-                  color: '#0a0c10',
+                  color: '#08172b',
                   fontWeight: 700,
                   fontSize: '0.95rem',
                   border: 'none',

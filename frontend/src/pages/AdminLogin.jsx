@@ -30,7 +30,7 @@ export default function AdminLogin() {
   };
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: '#1a1f2e' }}>
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: '#08172b' }}>
       <div style={{ padding: '20px' }}>
         <span style={{ fontFamily: 'Syne', fontWeight: 800, fontSize: '1.2rem', color: 'white' }}>
           <span style={{ color: '#c9962a' }}>NUNSA</span>UNIMED

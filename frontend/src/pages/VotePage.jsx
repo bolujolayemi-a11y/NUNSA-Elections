@@ -9,30 +9,29 @@ import SiteLockedScreen from '../components/SiteLockedScreen';
 function CandidateCard({ candidate, selected, onSelect }) {
   return (
     <div style={{
-      border: selected ? '2.5px solid var(--green)' : '2px solid var(--gray-200)',
+      border: selected ? '2.5px solid var(--vote-green)' : '2px solid var(--gray-200)',
       borderRadius: 'var(--radius)',
-      background: selected ? 'var(--green-light)' : 'var(--white)',
-      boxShadow: selected ? '0 0 0 4px rgba(26,107,58,0.10)' : 'var(--shadow-sm)',
+      background: selected ? 'var(--vote-green-light)' : 'var(--white)',
+      boxShadow: selected ? '0 0 0 4px rgba(26,107,58,0.12)' : 'var(--shadow-sm)',
       display: 'flex', flexDirection: 'column', alignItems: 'center',
       padding: '20px 14px 14px', gap: 10, position: 'relative',
       transition: 'all 0.18s ease',
       width: '100%',
-      maxWidth: '220px',
     }}>
       {selected && (
         <div style={{
           position: 'absolute', top: 10, right: 10,
           width: 22, height: 22, borderRadius: '50%',
-          background: 'var(--green)', display: 'flex',
+          background: 'var(--vote-green)', display: 'flex',
           alignItems: 'center', justifyContent: 'center',
           color: 'white', fontSize: '0.75rem', fontWeight: 700,
         }}>✓</div>
       )}
 
       <div style={{
-        width: 88, height: 88, borderRadius: '50%', overflow: 'hidden',
+        width: 136, height: 136, borderRadius: '50%', overflow: 'hidden',
         background: 'var(--gray-100)', flexShrink: 0,
-        border: `3px solid ${selected ? 'var(--green)' : 'var(--gray-200)'}`,
+        border: `3px solid ${selected ? 'var(--vote-green)' : 'var(--gray-200)'}`,
       }}>
         {candidate.photo_url
           ? <img src={candidate.photo_url} alt={candidate.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -40,7 +39,7 @@ function CandidateCard({ candidate, selected, onSelect }) {
       </div>
 
       <div style={{ textAlign: 'center', flex: 1 }}>
-        <div style={{ fontFamily: 'Syne', fontWeight: 700, fontSize: '0.95rem', color: selected ? 'var(--green-dark)' : 'var(--gray-800)' }}>
+        <div style={{ fontFamily: 'Syne', fontWeight: 700, fontSize: '0.95rem', color: selected ? 'var(--vote-green-dark)' : 'var(--gray-800)' }}>
           {candidate.name}
         </div>
         {candidate.bio && (
@@ -53,7 +52,7 @@ function CandidateCard({ candidate, selected, onSelect }) {
         style={{
           width: '100%', padding: '9px 0', borderRadius: 'var(--radius-sm)',
           fontWeight: 600, fontSize: '0.88rem',
-          background: selected ? 'var(--green)' : 'var(--gray-100)',
+          background: selected ? 'var(--vote-green)' : 'var(--gray-100)',
           color: selected ? 'white' : 'var(--gray-600)',
           border: selected ? 'none' : '1.5px solid var(--gray-200)',
           cursor: 'pointer', transition: 'all 0.15s',
@@ -68,13 +67,8 @@ function CandidateCard({ candidate, selected, onSelect }) {
 // ── Yes/No widget ────────────────────────────────
 function YesNoCard({ candidate, value, onChange }) {
   return (
-    <div style={{
-      border: '1.5px solid var(--gray-200)', borderRadius: 'var(--radius)',
-      background: 'var(--white)', padding: '24px 20px',
-      display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16,
-      boxShadow: 'var(--shadow-sm)',
-    }}>
-      <div style={{ width: 96, height: 96, borderRadius: '50%', overflow: 'hidden', background: 'var(--gray-100)', border: '3px solid var(--gray-200)' }}>
+    <div className="yes-no-card">
+      <div style={{ width: 136, height: 136, borderRadius: '50%', overflow: 'hidden', background: 'var(--gray-100)', border: '3px solid var(--gray-200)' }}>
         {candidate.photo_url
           ? <img src={candidate.photo_url} alt={candidate.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           : <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2.5rem' }}>👤</div>}
@@ -83,20 +77,19 @@ function YesNoCard({ candidate, value, onChange }) {
       <div style={{ textAlign: 'center' }}>
         <div style={{ fontFamily: 'Syne', fontWeight: 700, fontSize: '1.05rem' }}>{candidate.name}</div>
         {candidate.bio && <div style={{ fontSize: '0.82rem', color: 'var(--gray-600)', marginTop: 4 }}>{candidate.bio}</div>}
-        <div style={{ fontSize: '0.78rem', color: 'var(--gray-400)', marginTop: 6 }}>Uncontested — vote YES or NO</div>
       </div>
 
-      <div style={{ display: 'flex', gap: 12, width: '100%', maxWidth: 280 }}>
+      <div className="yes-no-actions">
         <button
           onClick={() => onChange('yes')}
           style={{
-            flex: 1, padding: '12px 0', borderRadius: 'var(--radius-sm)',
-            fontWeight: 700, fontSize: '1rem',
-            background: value === 'yes' ? 'var(--green)' : 'var(--gray-100)',
+            flex: 1, padding: '9px 0', borderRadius: 'var(--radius-sm)',
+            fontWeight: 600, fontSize: '0.88rem',
+            background: value === 'yes' ? 'var(--vote-green)' : 'var(--gray-100)',
             color: value === 'yes' ? 'white' : 'var(--gray-600)',
             border: value === 'yes' ? 'none' : '1.5px solid var(--gray-200)',
             cursor: 'pointer', transition: 'all 0.15s',
-            boxShadow: value === 'yes' ? '0 0 0 3px rgba(26,107,58,0.15)' : 'none',
+            boxShadow: value === 'yes' ? '0 0 0 3px rgba(26,107,58,0.16)' : 'none',
           }}
         >
           YES
@@ -104,8 +97,8 @@ function YesNoCard({ candidate, value, onChange }) {
         <button
           onClick={() => onChange('no')}
           style={{
-            flex: 1, padding: '12px 0', borderRadius: 'var(--radius-sm)',
-            fontWeight: 700, fontSize: '1rem',
+            flex: 1, padding: '9px 0', borderRadius: 'var(--radius-sm)',
+            fontWeight: 600, fontSize: '0.88rem',
             background: value === 'no' ? 'var(--red)' : 'var(--gray-100)',
             color: value === 'no' ? 'white' : 'var(--gray-600)',
             border: value === 'no' ? 'none' : '1.5px solid var(--gray-200)',
@@ -176,7 +169,7 @@ export default function VotePage() {
   return (
     <div style={{ minHeight: '100vh', background: 'var(--off-white)' }}>
       <Navbar />
-      <div style={{ background: 'var(--green-dark)', color: 'white', padding: '28px 20px', textAlign: 'center' }}>
+      <div style={{ background: 'var(--navy-dark)', color: 'white', padding: '28px 20px', textAlign: 'center' }}>
         <h1 style={{ fontFamily: 'Syne', fontWeight: 800, fontSize: '1.6rem' }}>Your Ballot</h1>
         <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '0.9rem' }}>Welcome, {voter?.name}</p>
         <div style={{ marginTop: 12, display: 'inline-flex', gap: 8, alignItems: 'center', background: 'rgba(255,255,255,0.12)', padding: '6px 16px', borderRadius: 999, fontSize: '0.85rem' }}>
@@ -184,23 +177,23 @@ export default function VotePage() {
         </div>
       </div>
 
-      <div className="page">
+      <div className="page vote-page">
         {error && <div className="error-msg" style={{ marginBottom: 20 }}>{error}</div>}
         {positions.map((pos) => (
-          <div key={pos.id} style={{ marginBottom: 48, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <div style={{ width: '100%', maxWidth: 880, textAlign: 'center', marginBottom: 20 }}>
-              <h2 style={{ fontFamily: 'Syne', fontWeight: 700, fontSize: '1.25rem', color: 'var(--green-dark)' }}>
+          <div key={pos.id} className="vote-position">
+            <div className="vote-position-heading">
+              <h2 style={{ fontFamily: 'Syne', fontWeight: 700, fontSize: '1.25rem', color: 'var(--navy-dark)' }}>
                 {pos.title} {isUncontested(pos) && <span style={{ fontSize: '0.72rem', background: '#fdf6e3', color: '#c9962a', padding: '3px 10px', borderRadius: 999 }}>UNCONTESTED</span>}
               </h2>
               {pos.description && <p style={{ fontSize: '0.85rem', color: 'var(--gray-600)', marginTop: 4 }}>{pos.description}</p>}
             </div>
 
             {isUncontested(pos) ? (
-              <div style={{ width: '100%', maxWidth: 360 }}>
+              <div className="yes-no-container">
                 <YesNoCard candidate={pos.candidates[0]} value={yesNo[pos.id]} onChange={(val) => { setSelections(p => { const n={...p}; delete n[pos.id]; return n; }); setYesNo(p => ({...p, [pos.id]: val })); }} />
               </div>
             ) : (
-              <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 16, width: '100%', maxWidth: 880 }}>
+              <div className="candidate-grid">
                 {pos.candidates.map((c) => (
                   <CandidateCard key={c.id} candidate={c} selected={selections[pos.id] === c.id} onSelect={() => { setYesNo(p => { const n={...p}; delete n[pos.id]; return n; }); setSelections(p => ({...p, [pos.id]: c.id })); }} />
                 ))}
